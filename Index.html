@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanjay</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #38220e, #100c0b 65%);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #ffd780;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 25px;
+    text-align: center;
+    border: 1px solid #d8ae66;
+    border-radius: 25px;
+    background: rgba(30, 20, 15, .88);
+    box-shadow: 0 0 50px rgba(255, 190, 80, .15);
+    animation: entrance 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.top-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+.small-title {
+    color: #e8c27c;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 8vw, 43px);
+    color: #f9d994;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #c18b35;
+}
+
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 13vw, 75px);
+    color: #ffe5a8;
+    margin: 10px 0 20px;
+    text-shadow: 0 0 25px #d9a64c;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #e6b968, transparent);
+    margin: 20px auto;
+}
+
+.message {
+    color: #e8ded0;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 20px 0;
+    animation: cake 3s infinite ease-in-out;
+}
+
+@keyframes cake {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg) scale(1.08); }
+}
+
+button {
+    border: 1px solid #f3d18c;
+    padding: 14px 30px;
+    border-radius: 50px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #d8a54e, #ffe3a3);
+    color: #26170b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #d9a64c;
+}
+
+.surprise {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #b88b48;
+    border-radius: 15px;
+    color: #ffdf9e;
+    line-height: 1.9;
+    animation: entrance 1s ease;
+}
+
+.footer {
+    color: #c4a878;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .card { padding: 35px 18px; }
+    .message { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+
+    <div class="top-icon">👑</div>
+
+    <div class="small-title">
+        A Special Day For A Special Person
+    </div>
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">Sanjay</div>
+
+    <div class="line"></div>
+
+    <div class="cake">🎂</div>
+
+    <div class="message">
+        On this beautiful day, may your life be filled
+        with endless happiness, unlimited success,
+        unforgettable memories and beautiful surprises.
+
+        <br><br>
+
+        May every sunrise bring you new hopes,
+        every moment bring you joy,
+        and every dream turn into reality.
+
+        <br><br>
+
+        You deserve all the happiness in the world.
+        Keep smiling, keep shining and always be amazing!
+    </div>
+
+    <div class="line"></div>
+
+    <button onclick="celebrate()">
+        ✨ Celebrate Sanjay ✨
+    </button>
+
+    <button onclick="showSurprise()">
+        💌 Special Surprise
+    </button>
+
+    <div class="surprise" id="surprise">
+        ❤️ Dear Sanjay ❤️
+
+        <br><br>
+
+        Today is all about YOU!
+
+        May your journey be filled with love,
+        laughter, good fortune and countless
+        reasons to smile.
+
+        <br><br>
+
+        Never stop dreaming.
+        Never stop believing.
+        Keep shining like a star!
+
+        <br><br>
+
+        🎉 HAPPY BIRTHDAY, SANJAY! 🎉
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE ♡ JUST FOR SANJAY
+    </div>
+
+</div>
+
+<script>
+
+// Create glowing stars
+const starBox = document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+    let star = document.createElement("span");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (5 + Math.random() * 12) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    starBox.appendChild(star);
+}
+
+// Floating decorations
+function createFloating() {
+    const items = ["✨", "💛", "🌹", "❤️", "⭐"];
+    const el = document.createElement("div");
+
+    el.className = "floating";
+    el.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (15 + Math.random() * 20) + "px";
+    el.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 10000);
+}
+
+setInterval(createFloating, 450);
+
+// Special surprise
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+    launchConfetti();
+}
+
+// Birthday celebration
+function celebrate() {
+    launchConfetti();
+    
+    const button = document.querySelector("button");
+    button.innerHTML = "🎉 Happy Birthday Sanjay! 🎉";
+}
+
+// Confetti animation
+function launchConfetti() {
+    const symbols = ["🎉", "✨", "🎊", "💛", "⭐"];
+
+    for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("div");
+
+        piece.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.position = "fixed";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-30px";
+        piece.style.fontSize = "20px";
+        piece.style.zIndex = "10";
+        piece.style.pointerEvents = "none";
+
+        document.body.appendChild(piece);
+
+        const x = (Math.random() - 0.5) * 300;
+        const y = window.innerHeight + 100;
+
+        piece.animate([
+            { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px) rotate(720deg)`, opacity: 0 }
+        ], {
+            duration: 2500 + Math.random() * 1500,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => piece.remove(), 4500);
+    }
+}
+
+</script>
+
+</body>
+</html>
